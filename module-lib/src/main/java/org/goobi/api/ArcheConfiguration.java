@@ -1,9 +1,9 @@
 package org.goobi.api;
 
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import lombok.Getter;
 
 @Getter
@@ -28,7 +28,7 @@ public class ArcheConfiguration {
 
     public ArcheConfiguration(String configurationFile) {
         config = ConfigPlugins.getPluginConfig(configurationFile);
-        config.setExpressionEngine(new XPathExpressionEngine());
+        config.setExpressionEngine(new SafeXPathExpressionEngine());
 
         archeUserName = config.getString("/api/archeUserName");
         archePassword = config.getString("/api/archePassword");
